@@ -12,6 +12,7 @@ Form Builder for iOS is an open source swift library that allows you to format a
 
 ### Add a new file to the project and select “FormViewController” as the parent class.
 
+![Subclassing FormViewController](https://drive.google.com/open?id=1C_ff6ozyuGBDrffKai4_mtP7Ux64CIGB)
 You may notice that I have created a simple test object called “Address” to display in my form.  I am loading some test data into my address object to display in the form later, and I’m also calling “loadDataFile” and passing in “Contact” because that is the name of my data file for this form, but I’m getting a little ahead of myself here, in the next step, we will make this data file.
 
 
@@ -23,52 +24,53 @@ You may notice that I have created a simple test object called “Address” to 
 Each form should have it’s own specification (data) file, to describe the form as well as the elements displayed within it.  In truth there is a lot to do here because this file handles much of the complexity of the data display and input, but the good news is it’s logically laid out and I have provided documentation and examples to help you.  There is no default form spec file provided, so you will need to provide this file for every form.  Here is a partial example:
 
 This file is a form specification or “spec” file.  The format of the file is explained in the comments at the top.  First, let’s take a look at what is represented in the file:
-// this is a sample form specification file which shows all of the different fields and attributes you can set.
-// you may want to use this as a guide to build your own form spec.  notice that the file format is thus:
-// [keyword] [value block] // comment
-// the value block is everything after the keyword and before the comment or newline character,
-// excluding the whitespace before the first character and after the last character.
-// you don't need to surround your value block in quotes, but you do need to pay close attention to tabs or spaces which specify indentation.
-// indentation determines whether objects represented in this file are siblings or have a parent child relationship.
-// for instance, if you want to specify properties for a section, you must use the "section" keyword, then new line
-// then make a line with indentation level greater than that of the section line for each property to be specified for that item.
-// if a line does not have a greater indentation level, it will be treated as a new object and not a property of your previous object.
-// for long text values, such as labels or text areas, you may want to split up the value over multiple lines.
-// to do this you simply put an underscore character ("_") at the end of the line, after a trailing space.
-// the next line will be a continuation of the value from the previous line, and you can do this as any times as you wish.
-// you can also put a comment after the trailing underscore if you want.
-// quotation marks do not have to be escaped in value blocks, and if you want to format text with newlines or tabs,
-// just use the "\t" or "\n" or "\r" character sequences.
 
-style #Form                         			// the default form style class, you can use a custom style class here if you want.
-section                             			// start the first section
-	id Address                      		// each element must have an id so we can refer back to it later
-	style #Section                  		// the default section style class
-	title Address Section           		// the title for this section, "Address Section".
-	collapsible true                		// this section is collapsible, default is false
-	collapsed false                 		// initially show the section as expanded
-	allows-add true                 		// allow the user to add new items
-	add-items                       		// here is the list of items the user can add
-		section                     		// add a new section identical to this one
-		image                       		// add an image picker to this section
-		label                       		// add a label to this section
-		signature                   		// add a signature field to this section
-	line                            			// here we start specifying the lines to display, each section is composed of lines of data
-		id AddressHeading 		// the id of this line
-		style #Line                 		// the default line style class
-		field                       		// here we specify the fields for this line, each line is composed of one or more fields.
-			id AddressHeading       // the id for this field.
-			style #Field            	// the default field style class
-			type heading            	// this is a heading field.
-			caption Address         	// this field has a label of "Address"
-	line
-		id Street
-		field
-			id Street
-            			style #Field
-			type text
-			caption Street
-			required true
+     // this is a sample form specification file which shows all of the different fields and attributes you can set.
+     // you may want to use this as a guide to build your own form spec.  notice that the file format is thus:
+     // [keyword] [value block] // comment
+     // the value block is everything after the keyword and before the comment or newline character,
+     // excluding the whitespace before the first character and after the last character.
+     // you don't need to surround your value block in quotes, but you do need to pay close attention to tabs or spaces which specify indentation.
+     // indentation determines whether objects represented in this file are siblings or have a parent child relationship.
+     // for instance, if you want to specify properties for a section, you must use the "section" keyword, then new line
+     // then make a line with indentation level greater than that of the section line for each property to be specified for that item.
+     // if a line does not have a greater indentation level, it will be treated as a new object and not a property of your previous object.
+     // for long text values, such as labels or text areas, you may want to split up the value over multiple lines.
+     // to do this you simply put an underscore character ("_") at the end of the line, after a trailing space.
+     // the next line will be a continuation of the value from the previous line, and you can do this as any times as you wish.
+     // you can also put a comment after the trailing underscore if you want.
+     // quotation marks do not have to be escaped in value blocks, and if you want to format text with newlines or tabs,
+     // just use the "\t" or "\n" or "\r" character sequences.
+
+     style #Form                         		// the default form style class, you can use a custom style class here if you want.
+     section                             		// start the first section
+	     id Address                      		// each element must have an id so we can refer back to it later
+	     style #Section                  		// the default section style class
+	     title Address Section           		// the title for this section, "Address Section".
+	     collapsible true                		// this section is collapsible, default is false
+	     collapsed false                 		// initially show the section as expanded
+	     allows-add true                 		// allow the user to add new items
+	     add-items                       		// here is the list of items the user can add
+		     section                     	// add a new section identical to this one
+		     image                       	// add an image picker to this section
+		     label                       	// add a label to this section
+		     signature                   	// add a signature field to this section
+	     line                            		// here we start specifying the lines to display, each section is composed of lines of data
+		     id AddressHeading 		        // the id of this line
+		     style #Line                 	// the default line style class
+		     field                       	// here we specify the fields for this line, each line is composed of one or more fields.
+			     id AddressHeading          // the id for this field.
+			     style #Field            	// the default field style class
+			     type heading            	// this is a heading field.
+			     caption Address         	// this field has a label of "Address"
+	     line
+		     id Street
+		     field
+			     id Street
+            		     style #Field
+			     type text
+			     caption Street
+			     required true
 
 This is the first part of the sample form spec file, provided with this library, called “Contact.spec”.  You can see in this file examples of how to do everything that’s possible to do with form builder, and again, the format is explained in the comments at the top of the file.  Basically, it is designed to allow you to quickly and easily represent the following objects with as little typing as possible:
 
