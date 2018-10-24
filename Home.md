@@ -12,8 +12,6 @@ Form Builder for iOS is an open source swift library that allows you to format a
 
 ### Add a new file to the project and select “FormViewController” as the parent class.
 
-![](https://drive.google.com/file/d/1C_ff6ozyuGBDrffKai4_mtP7Ux64CIGB/view?usp=sharing)
-
 You may notice that I have created a simple test object called “Address” to display in my form.  I am loading some test data into my address object to display in the form later, and I’m also calling “loadDataFile” and passing in “Contact” because that is the name of my data file for this form, but I’m getting a little ahead of myself here, in the next step, we will make this data file.
 
 
